@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Elite Coaching | Premium Futuristic Institute</title>
+  <meta name="description" content="Premium futuristic coaching institute website with 3D effects, glassmorphism, animated background and responsive design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-NvH1WIFjrYnW7WvHMCgN1D5nmLoBq3jEYF0bsmWJfTk+WkO5V3InVffFLQ+anQDkS4cIuF7w0hWc0V7C2fajvA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* Base resets and theme settings */
+    :root {
+      --bg: #050814;
+      --surface: rgba(14, 22, 50, 0.72);
+      --surface-strong: rgba(15, 25, 60, 0.88);
+      --text: #f8fbff;
+      --muted: #a6b4d1;
+      --blue: #65d6ff;
+      --purple: #af7dff;
+      --cyan: #3dd4ff;
+      --glow: rgba(86, 123, 255, 0.22);
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.18);
+      font-family: 'Inter', sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(107, 83, 255, 0.18), transparent 28%),
+                  radial-gradient(circle at 20% 20%, rgba(97, 235, 255, 0.08), transparent 22%),
+                  linear-gradient(180deg, #050814 0%, #04060f 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 70px 70px;
+      opacity: 0.18;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), transparent 40%);
+      pointer-events: none;
+    }
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(97,214,255,0.2), transparent 40%) 0 0,
+                  linear-gradient(135deg, rgba(66, 59, 255, 0.95), rgba(22, 45, 99, 0.9));
+      z-index: 2000;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .page-loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-ring {
+      width: 86px;
+      height: 86px;
+      border: 4px solid rgba(255,255,255,0.14);
+      border-top-color: #7a7cff;
+      border-radius: 50%;
+      animation: spin 1.1s linear infinite;
+      box-shadow: 0 0 40px rgba(108, 178, 255, 0.4);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #7d50ff, #32bfff);
+      z-index: 1000;
+      transition: width 0.15s ease;
+    }
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.82);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+      transition: width 0.15s ease, height 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      z-index: 999;
+    }
+    .cursor.active {
+      width: 42px;
+      height: 42px;
+      background: rgba(63, 215, 255, 0.16);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 10, 24, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f8fafd;
+    }
+    .brand span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(94, 172, 255, 0.25), rgba(141, 93, 255, 0.28));
+      box-shadow: 0 0 20px rgba(105, 154, 255, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+    .btn-glow {
+      border: 1px solid rgba(88, 162, 255, 0.22);
+      background: rgba(255,255,255,0.06);
+      color: #f8fbff;
+      font-weight: 600;
+      padding: 0.95rem 1.55rem;
+      border-radius: 999px;
+      box-shadow: 0 0 28px rgba(64, 206, 255, 0.18);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(64, 206, 255, 0.32);
+      background: rgba(71, 102, 221, 0.18);
+    }
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 88px);
+      display: grid;
+      place-items: center;
+      padding: 120px 24px 80px;
+    }
+    .hero-grid {
+      max-width: 1240px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #8f99b8;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow i {
+      color: #39d1ff;
+      font-size: 0.95rem;
+    }
+    .hero-copy h1 {
+      font-size: clamp(3rem, 4vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      max-width: 700px;
+      margin-bottom: 1rem;
+      text-shadow: 0 20px 120px rgba(59, 122, 255, 0.18);
+    }
+    .hero-copy h1 .highlight {
+      background: linear-gradient(90deg, #7c5dff, #39d4ff, #8d59ff);
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: glowText 3.6s ease-in-out infinite;
+      background-size: 200% 200%;
+    }
+    @keyframes glowText {
+      0%,100% { background-position: 0 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .hero-copy p {
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      margin-bottom: 1.9rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .hero-actions .primary {
+      background: linear-gradient(135deg, #7e57ff, #29d3ff);
+      color: #fff;
+      box-shadow: 0 18px 50px rgba(56, 174, 255, 0.28);
+      border: none;
+    }
+    .hero-actions .secondary {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: transparent;
+    }
+    .hero-actions .btn-glow i {
+      margin-left: 0.65rem;
+    }
+    .hero-copy .stats-block {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .stat-card {
+      background: rgba(24, 32, 58, 0.74);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 1.35rem 1.3rem;
+      backdrop-filter: blur(20px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), 0 30px 80px rgba(0, 0, 0, 0.16);
+    }
+    .stat-card span {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.45rem;
+    }
+    .stat-card small {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .hero-visual {
+      position: relative;
+      border-radius: 36px;
+      background: linear-gradient(180deg, rgba(8, 15, 38, 0.95), rgba(7, 11, 30, 0.92));
+      padding: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% 20%, rgba(106, 119, 255, 0.18), transparent 18%),
+                  radial-gradient(circle at 80% 20%, rgba(61, 212, 255, 0.18), transparent 16%);
+      pointer-events: none;
+    }
+    .hero-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+      transform-style: preserve-3d;
+    }
+    .hero-card .glass {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: 28px;
+      background: rgba(12, 20, 42, 0.72);
+      border: 1px solid rgba(255,255,255,0.07);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: default;
+    }
+    .glass:hover {
+      transform: translateY(-12px) rotateX(1deg) rotateY(2deg);
+      box-shadow: 0 55px 110px rgba(40, 102, 255, 0.2);
+    }
+    .glass .tag {
+      display: inline-flex;
+      align-items: center;
+      gap:0.5rem;
+      color: #85c2ff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .glass h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.85rem;
+    }
+    .glass p {
+      color: #abb7cf;
+      line-height: 1.78;
+      font-size: 0.98rem;
+    }
+    .hero-floating {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.13);
+      box-shadow: 0 0 60px rgba(61, 212, 255, 0.17);
+      backdrop-filter: blur(14px);
+      animation: float 6s ease-in-out infinite;
+      z-index: 1;
+    }
+    .hero-floating:nth-child(1) { top: 18%; left: 12%; animation-duration: 5.4s; }
+    .hero-floating:nth-child(2) { bottom: 12%; right: 8%; width: 90px; height: 90px; animation-duration: 4.9s; }
+    .hero-floating:nth-child(3) { top: 10%; right: 18%; width: 100px; height: 100px; animation-duration: 6.2s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-16px); }
+    }
+    .hero-skill {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .hero-skill span {
+      display: inline-flex;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .section {
+      position: relative;
+      z-index: 1;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 100px 24px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .section-title h2 {
+      font-size: clamp(2rem, 2.8vw, 3rem);
+      letter-spacing: -0.04em;
+    }
+    .section-title p {
+      max-width: 650px;
+      color: var(--muted);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .course-card,
+    .choice-card,
+    .result-card,
+    .testimonial-card,
+    .contact-card {
+      position: relative;
+      padding: 1.8rem;
+      border-radius: 28px;
+      background: rgba(11, 16, 33, 0.72);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .course-card:hover,
+    .choice-card:hover,
+    .result-card:hover,
+    .testimonial-card:hover,
+    .contact-card:hover {
+      transform: translateY(-10px) rotateX(1.1deg) rotateY(1.1deg);
+      border-color: rgba(103, 184, 255, 0.28);
+    }
+    .course-card::after,
+    .choice-card::after,
+    .result-card::after,
+    .testimonial-card::after,
+    .contact-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(72, 96, 255, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      margin-bottom: 1.25rem;
+      color: #8ccfff;
+      font-size: 1.2rem;
+    }
+    .course-card h3,
+    .choice-card h3,
+    .result-card h3,
+    .testimonial-card h3 {
+      margin-bottom: 0.95rem;
+      font-size: 1.32rem;
+    }
+    .course-card p,
+    .choice-card p,
+    .result-card p,
+    .testimonial-card p,
+    .contact-card p {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.98rem;
+    }
+    .course-card strong,
+    .choice-card strong {
+      color: #fff;
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    .top-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .result-card .rank {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      color: #d3d9ff;
+      font-weight: 700;
+    }
+    .result-card .rank span {
+      font-size: 1.3rem;
+      color: #7ea7ff;
+    }
+    .testimonial-slider {
+      overflow: hidden;
+      position: relative;
+    }
+    .testimonial-track {
+      display: flex;
+      gap: 1.25rem;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .testimonial-card {
+      min-width: 320px;
+      flex: 0 0 320px;
+    }
+    .testimonial-card img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .testimonial-card .stars {
+      color: #89d1ff;
+      margin-bottom: 1rem;
+    }
+    .testimonial-card .author {
+      margin-top: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .testimonial-card .role {
+      color: #86a3c4;
+      font-size: 0.95rem;
+    }
+    .review-navigation {
+      margin-top: 1.75rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+    .review-navigation button {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.12);
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .review-navigation button.active,
+    .review-navigation button:hover {
+      background: linear-gradient(135deg, #7b59ff, #35e0ff);
+      transform: scale(1.18);
+    }
+    .cta-banner {
+      position: relative;
+      border-radius: 36px;
+      padding: 2rem 2.5rem;
+      margin-top: 2rem;
+      background: linear-gradient(135deg, rgba(48, 108, 255, 0.12), rgba(77, 42, 189, 0.14));
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .cta-banner .content {
+      max-width: 720px;
+    }
+    .cta-banner h2 {
+      font-size: clamp(2rem, 2.4vw, 2.8rem);
+      margin-bottom: 0.75rem;
+    }
+    .cta-banner p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .contact-card i {
+      color: #44d2ff;
+      margin-bottom: 1rem;
+      display: inline-flex;
+      font-size: 1.25rem;
+      width: 50px;
+      height: 50px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .social-links a:hover {
+      transform: translateY(-3px);
+      background: rgba(61, 212, 255, 0.16);
+    }
+    footer {
+      padding: 2rem 24px 3rem;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: rgba(5, 8, 19, 0.95);
+    }
+    footer p {
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .blend-glow {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.4;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    .glow-top { top: 12%; left: 18%; background: rgba(111, 86, 255, 0.42); }
+    .glow-right { top: 60%; right: 10%; background: rgba(60, 210, 255, 0.28); }
+    .glow-left { top: 68%; left: 4%; background: rgba(136, 255, 255, 0.18); }
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 100px; }
+      .hero-copy h1 { font-size: clamp(2.6rem, 9vw, 4.2rem); }
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-container { padding: 18px 18px; }
+      .nav-links { gap: 1rem; }
+      .hero-actions { width: 100%; justify-content: flex-start; }
+      .hero-copy p { font-size: 1rem; }
+      .section { padding: 80px 18px; }
+      .hero-floating { display: none; }
+      .cta-banner { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-ring"></div>
+  </div>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="cursor" id="magicCursor"></div>
+  <div class="blend-glow glow-top"></div>
+  <div class="blend-glow glow-right"></div>
+  <div class="blend-glow glow-left"></div>
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="#home"><span><i class="fas fa-rocket"></i></span>NovaElite</a>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn-glow primary" href="#contact">Book Demo</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><i class="fas fa-certificate"></i> Premium Coaching &amp; Elite Outcomes</div>
+          <h1>Training the next generation of <span class="highlight">champion achievers</span></h1>
+          <p>Nova Elite Coaching blends futuristic strategy, expert mentors and premium academic design for a transformative learning experience that delivers top rankings across JEE, NEET, CUET and NDA.</p>
+          <div class="hero-actions">
+            <a class="btn-glow primary" href="#contact">Enroll Now <i class="fas fa-arrow-right"></i></a>
+            <a class="btn-glow secondary" href="#courses">Explore Courses <i class="fas fa-graduation-cap"></i></a>
+          </div>
+          <div class="hero-stats stats-block">
+            <div class="stat-card">
+              <span id="counterStudents">0</span>
+              <small>Students Selected</small>
+            </div>
+            <div class="stat-card">
+              <span id="counterYears">0</span>
+              <small>Years Experience</small>
+            </div>
+            <div class="stat-card">
+              <span id="counterToppers">0</span>
+              <small>Top Rankers</small>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-card">
+            <div class="glass">
+              <div class="tag">Premium</div>
+              <h3>Futuristic Learning Pod</h3>
+              <p>Experience immersive coaching with curated micro-sessions, adaptive tests and digital notes designed for fast, confident exam readiness.</p>
+              <div class="hero-skill">
+                <span>JEE</span><span>NEET</span><span>CUET</span><span>NDA</span>
+              </div>
+            </div>
+            <div class="glass">
+              <div class="tag">Progress</div>
+              <h3>Real-time Mentor Tracking</h3>
+              <p>Every student receives personal mentorship, weekly progress reports and intelligent feedback for a premium study rhythm.</p>
+            </div>
+          </div>
+          <div class="hero-floating"></div>
+          <div class="hero-floating"></div>
+          <div class="hero-floating"></div>
+        </div>
+      </div>
+    </section>
+    <section class="section reveal" id="courses">
+      <div class="section-title">
+        <div>
+          <h2>Courses Built for High-Performance</h2>
+          <p>Choose from our high-impact coaching paths built to elevate students with advanced content, detailed analytics, and exam-focused mastery.</p>
+        </div>
+        <a class="btn-glow secondary" href="#faculty">View Faculty</a>
+      </div>
+      <div class="cards-grid">
+        <article class="course-card">
+          <div class="card-icon"><i class="fas fa-atom"></i></div>
+          <h3>JEE Advanced</h3>
+          <p>Deep conceptual coaching, full syllabus coverage, and elite test series for aspirants targeting top engineering colleges.</p>
+          <strong>Includes 5 advanced modules</strong>
+        </article>
+        <article class="course-card">
+          <div class="card-icon"><i class="fas fa-stethoscope"></i></div>
+          <h3>NEET Mastery</h3>
+          <p>Precision coaching for Biology, Physics and Chemistry with strategic revision plans and performance-driven practice.</p>
+          <strong>High-yield topic focus</strong>
+        </article>
+        <article class="course-card">
+          <div class="card-icon"><i class="fas fa-book-open"></i></div>
+          <h3>CUET Excellence</h3>
+          <p>Holistic exam preparation combined with speed training, conceptual depth, and adaptive question banks.</p>
+          <strong>Smart evaluation tools</strong>
+        </article>
+        <article class="course-card">
+          <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>NDA Readiness</h3>
+          <p>Structured battle-ready preparation for NDA aspirants with leadership modules, general ability and practice drills.</p>
+          <strong>Integrated motivational coaching</strong>
+        </article>
+        <article class="course-card">
+          <div class="card-icon"><i class="fas fa-rocket"></i></div>
+          <h3>Foundation Programs</h3>
+          <p>Early academic acceleration for younger learners with strong fundamentals, adaptive lessons and confidence-building support.</p>
+          <strong>Best for Class 8-10 students</strong>
+        </article>
+      </div>
+    </section>
+    <section class="section reveal" id="faculty">
+      <div class="section-title">
+        <div>
+          <h2>Why Choose Nova Elite?</h2>
+          <p>We combine expert mentors, smart learning tools and consistent mentorship to deliver premium outcomes and confident students.</p>
+        </div>
+      </div>
+      <div class="cards-grid">
+        <article class="choice-card">
+          <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3>Expert Faculty</h3>
+          <p>Industry-leading mentors with proven track record in national exam training, providing clarity, speed and depth.</p>
+        </article>
+        <article class="choice-card">
+          <div class="card-icon"><i class="fas fa-tv"></i></div>
+          <h3>Smart Classes</h3>
+          <p>High-definition sessions with dynamic visuals, intelligent note capture and real-time doubt solving.</p>
+        </article>
+        <article class="choice-card">
+          <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+          <h3>Weekly Tests</h3>
+          <p>Structured practice routines with instant result analysis and focused revision plans to track progress.</p>
+        </article>
+        <article class="choice-card">
+          <div class="card-icon"><i class="fas fa-user-friends"></i></div>
+          <h3>Personal Mentorship</h3>
+          <p>Every student receives one-on-one guidance, goal setting and performance coaching throughout their journey.</p>
+        </article>
+        <article class="choice-card">
+          <div class="card-icon"><i class="fas fa-file-alt"></i></div>
+          <h3>Digital Notes</h3>
+          <p>Access curated, high-quality notes and study maps that stay aligned with the latest exam patterns.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section reveal" id="results">
+      <div class="section-title">
+        <div>
+          <h2>Top Results &amp; Student Success</h2>
+          <p>Our students achieve national ranks with strong support, sharp practice and consistent analysis that translates into results.</p>
+        </div>
+      </div>
+      <div class="top-results">
+        <article class="result-card">
+          <div class="rank"><span>AIR 1</span> JEE Advanced</div>
+          <h3>Powerhouse Performance</h3>
+          <p>Consistent mentor guidance helped our student secure the top rank with confident exam strategy and precision practice.</p>
+        </article>
+        <article class="result-card">
+          <div class="rank"><span>AIR 3</span> NEET</div>
+          <h3>Clinical Excellence</h3>
+          <p>Elite preparation for medical aspirants combining biology mastery, quick revision and exam-grade mock series.</p>
+        </article>
+        <article class="result-card">
+          <div class="rank"><span>AIR 5</span> CUET</div>
+          <h3>University Placement</h3>
+          <p>Smart learning and rigorous planning helped our student secure a top central university seat with ease.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section reveal">
+      <div class="section-title">
+        <div>
+          <h2>What Our Scholars Say</h2>
+          <p>Real stories from students who transformed their preparation through our premium coaching environment.</p>
+        </div>
+      </div>
+      <div class="testimonial-slider">
+        <div class="testimonial-track" id="testimonialTrack">
+          <article class="testimonial-card">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="Student" />
+            <div class="stars">★★★★★</div>
+            <p>Nova Elite helped me level up my preparation with on-point classes and instant feedback. My confidence soared in just weeks.</p>
+            <div class="author">Ananya S.</div>
+            <div class="role">JEE Advanced Topper</div>
+          </article>
+          <article class="testimonial-card">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" alt="Student" />
+            <div class="stars">★★★★★</div>
+            <p>The mentoring sessions were game-changing. I could identify weak spots and improve quickly with smart weekly tests.</p>
+            <div class="author">Aditya R.</div>
+            <div class="role">NEET Ranker</div>
+          </article>
+          <article class="testimonial-card">
+            <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=200&q=80" alt="Student" />
+            <div class="stars">★★★★★</div>
+            <p>Amazing study atmosphere and crystals clear concept delivery. I felt supported every step of the way.</p>
+            <div class="author">Mira P.</div>
+            <div class="role">CUET Achiever</div>
+          </article>
+        </div>
+      </div>
+      <div class="review-navigation" id="reviewNav"></div>
+    </section>
+    <section class="section reveal">
+      <div class="cta-banner">
+        <div class="content">
+          <h2>Transform your exam journey with elite mentoring.</h2>
+          <p>Join a premium coaching experience designed for achievers who want top performance with less noise and more clarity.</p>
+        </div>
+        <a class="btn-glow primary" href="#contact">Claim Your Seat</a>
+      </div>
+    </section>
+    <section class="section reveal" id="contact">
+      <div class="section-title">
+        <div>
+          <h2>Contact &amp; Campus</h2>
+          <p>Reach out to schedule your onboarding call, visit our learning center or connect with our admissions team.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <i class="fas fa-phone"></i>
+          <h3>Phone</h3>
+          <p>+91 98765 43210</p>
+        </article>
+        <article class="contact-card">
+          <i class="fas fa-envelope"></i>
+          <h3>Email</h3>
+          <p>admissions@novaelite.co</p>
+        </article>
+        <article class="contact-card">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Address</h3>
+          <p>Skyline Tower, Cyber City, New Delhi, India</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 Nova Elite Coaching. Crafted for students pursuing excellence. Designed with premium motion, modern gradients and dark glow aesthetics.</p>
+  </footer>
+  <script>
+    const pageLoader = document.getElementById('pageLoader');
+    window.addEventListener('load', () => {
+      pageLoader.classList.add('hide');
+      setTimeout(() => pageLoader.style.display = 'none', 600);
+    });
+    const cursor = document.getElementById('magicCursor');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .course-card, .choice-card, .result-card, .testimonial-card, .contact-card, .btn-glow').forEach((item) => {
+      item.addEventListener('mouseenter', () => cursor.classList.add('active'));
+      item.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+    });
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      progressBar.style.width = `${(scrollTop / docHeight) * 100}%`;
+    });
+    const counters = [
+      { id: 'counterStudents', end: 1200, duration: 2200 },
+      { id: 'counterYears', end: 12, duration: 1800 },
+      { id: 'counterToppers', end: 75, duration: 2000 }
+    ];
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    counters.forEach(({ id, end, duration }) => {
+      const element = document.getElementById(id);
+      let start = 0;
+      let startTime = null;
+      const animate = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        element.textContent = Math.floor(easeOut(progress) * end);
+        if (progress < 1) requestAnimationFrame(animate);
+      };
+      requestAnimationFrame(animate);
+    });
+    const revealItems = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+    revealItems.forEach(item => observer.observe(item));
+    const testimonials = document.querySelectorAll('.testimonial-card');
+    const reviewNav = document.getElementById('reviewNav');
+    const testimonialTrack = document.getElementById('testimonialTrack');
+    let activeReview = 0;
+    const updateSlider = () => {
+      reviewNav.innerHTML = '';
+      testimonials.forEach((item, index) => {
+        const dot = document.createElement('button');
+        dot.classList.toggle('active', index === activeReview);
+        dot.addEventListener('click', () => {
+          activeReview = index;
+          updateSlider();
+        });
+        reviewNav.appendChild(dot);
+      });
+      testimonialTrack.style.transform = `translateX(-${activeReview * (testimonials[0].offsetWidth + 20)}px)`;
+    };
+    window.addEventListener('load', updateSlider);
+    window.addEventListener('resize', updateSlider);
+    const tiltItems = document.querySelectorAll('.course-card, .choice-card, .result-card, .testimonial-card');
+    tiltItems.forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const px = (x / rect.width - 0.5) * 20;
+        const py = (y / rect.height - 0.5) * 16;
+        card.style.transform = `perspective(1000px) rotateY(${px}deg) rotateX(${ -py }deg) translateZ(5px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+    const typedText = document.querySelector('.hero-copy h1 .highlight');
+    if (typedText) {
+      const phrase = 'champion achievers';
+      let index = 0;
+      const reveal = () => {
+        typedText.textContent = phrase.slice(0, index);
+        index = index < phrase.length ? index + 1 : 0;
+        setTimeout(reveal, index === 0 ? 1200 : 90);
+      };
+      reveal();
+    }
+  </script>
+</body>
+</html>
